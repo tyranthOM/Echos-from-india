@@ -51,9 +51,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="flex items-center gap-3 cursor-pointer group select-none"
           >
             <img
-              src="/logo.png"
-              alt="CSMVS Museum Emblem"
-              className="h-9 w-auto object-contain filter contrast-105"
+              src="/favicon.svg"
+              alt="Echoes of India Logo"
+              className="h-9 w-9 object-contain rounded-md border border-[#3a3530]"
             />
             <div>
               <span className="font-display text-base sm:text-lg font-semibold text-[#e8e2d4] tracking-normal block leading-tight">
@@ -108,7 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               >
                 <span>{item.label}</span>
                 {isActive && (
-                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#8b3a3a] rounded-full transition-all" />
+                  <span className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#8b3a3a] transition-all" />
                 )}
               </button>
             );

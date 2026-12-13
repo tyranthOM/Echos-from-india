@@ -132,8 +132,10 @@ export function App() {
             </div>
           </div>
 
-          <div className="text-[11px] text-[#a39b92] font-body">
-            Physical Acoustic Modeling & Archival Heritage • CSMVS Mumbai
+          <div className="flex flex-wrap items-center gap-4 text-[11px] text-[#a39b92] font-body">
+            <a href="/privacy.html" className="hover:text-[#e8e2d4] underline">Privacy Policy</a>
+            <a href="/terms.html" className="hover:text-[#e8e2d4] underline">Terms &amp; Conditions</a>
+            <span className="text-[#7c746c] font-mono">React 19 · TypeScript · Tailwind CSS · Web Audio API · FastAPI</span>
           </div>
         </div>
       </footer>

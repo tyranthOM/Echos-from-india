@@ -8,6 +8,21 @@ interface HeroSectionProps {
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onSelectSample }) => {
+  const [showFullVideo, setShowFullVideo] = React.useState(false);
+  const videoRef = React.useRef<HTMLVideoElement | null>(null);
+
+  const handleLiveDemo = () => {
+    setShowFullVideo(true);
+    setTimeout(() => {
+      if (videoRef.current) {
+        videoRef.current.muted = false;
+        videoRef.current.volume = 1.0;
+        videoRef.current.currentTime = 0;
+        videoRef.current.play().catch(() => {});
+      }
+    }, 50);
+  };
+
   return (
     <section className="relative overflow-hidden pt-10 pb-14 border-b border-[#3a3530] bg-[#1a1410]">
       {/* Subtle Warm Ambient Glow */}
@@ -85,9 +100,37 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onNavigate, onSelectSa
           </div>
         </div>
 
-        {/* Primary Call to Action Buttons — Reserved Solid Brass for Primary CTA */}
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
-          {/* Primary CTA: Solid aged brass fill, dark sandalwood text */}
+        {/* Video Theater Highlight + Primary CTAs */}
+        <div className="mt-8 max-w-3xl mx-auto rounded-lg overflow-hidden border border-[#3a3530] bg-[#0e0b08] aspect-video shadow-md">
+          {showFullVideo ? (
+            <video
+              ref={videoRef}
+              src="/promo.mp4"
+              poster="/film-poster.jpg"
+              controls
+              playsInline
+              onEnded={() => setShowFullVideo(false)}
+              className="w-full h-full block"
+            />
+          ) : (
+            <iframe
+              src="/intro.html"
+              title="Echoes of India Live 3D Intro"
+              className="w-full h-full border-0 block"
+            />
+          )}
+        </div>
+
+        {/* Primary Call to Action Buttons */}
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
+          <button
+            type="button"
+            onClick={handleLiveDemo}
+            className="flex items-center gap-2 px-5 py-3 rounded-lg bg-[#8b3a3a] hover:bg-[#732e2e] text-[#e8e2d4] font-semibold text-sm transition-colors duration-150 shadow-sm"
+          >
+            <Play className="w-4 h-4" />
+            <span>Live Demo</span>
+          </button>
           <button
             onClick={() => onNavigate('scanner')}
             className="flex items-center gap-2.5 px-6 py-3 rounded-lg bg-[#c9a961] hover:bg-[#b59650] text-[#1a1410] font-semibold text-sm transition-colors duration-150 shadow-sm"
