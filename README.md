@@ -2,8 +2,8 @@
 
 AI-powered digital museum and physical acoustic synthesis platform reviving historical, rare, and near-extinct Indian musical instruments.
 
-- **Live Deployment:** https://frontend-webnova5.vercel.app
-- **Interactive 60fps Intro:** https://frontend-webnova5.vercel.app/intro.html
+- **Live Deployment:** https://echoes-of-india-sigma.vercel.app
+- **Interactive 60fps Intro:** https://echoes-of-india-sigma.vercel.app/intro.html
 
 ## Directory Structure
 
